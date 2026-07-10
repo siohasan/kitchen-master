@@ -26,6 +26,8 @@ GOLD = RGBColor(0xE8, 0xB8, 0x4B)
 MUTED = RGBColor(0xC9, 0xD6, 0xD2)
 
 FONT = "Century Gothic"
+LOGO = "/home/user/kitchen-master/ap_logo.png"   # Asian Paints logo (transparent PNG)
+LOGO_AR = 616 / 700                              # height / width of the PNG
 
 SLIDE_W = Inches(13.333)
 SLIDE_H = Inches(7.5)
@@ -49,6 +51,10 @@ def new_slide():
     tag.fill.fore_color.rgb = RED
     tag.line.fill.background()
     tag.shadow.inherit = False
+    # company logo, top-right header
+    lw = Inches(0.85)
+    slide.shapes.add_picture(LOGO, SLIDE_W - lw - Inches(0.3), Inches(0.18),
+                             width=lw, height=Emu(int(lw * LOGO_AR)))
     return slide
 
 
