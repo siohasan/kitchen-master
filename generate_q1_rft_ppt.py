@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Generate the Q1 FY 2026-27 RFT (Right First Time) review presentation.
 
-Data source: monthly RFT summary tracker (Apr-26, May-26, Jun-26).
+Data sources:
+  - Monthly RFT summary tracker (Apr-26, May-26, Jun-26)
+  - MCT / OCT revised specification (Jul-26)
+  - Freeze-thaw / oven stability study results (5 products)
 Style: dark teal background with brick-red accents, matching the
 existing stability-study deck.
 """
@@ -20,6 +23,7 @@ ROW_B = RGBColor(0xE6, 0xD5, 0xCE)     # alternate row
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 DARK = RGBColor(0x26, 0x26, 0x26)
 GOLD = RGBColor(0xE8, 0xB8, 0x4B)
+MUTED = RGBColor(0xC9, 0xD6, 0xD2)
 
 FONT = "Century Gothic"
 
@@ -40,7 +44,6 @@ def new_slide():
     bg.fill.fore_color.rgb = BG
     bg.line.fill.background()
     bg.shadow.inherit = False
-    # small red corner tag, like the reference deck
     tag = slide.shapes.add_shape(1, Inches(0.45), 0, Inches(0.5), Inches(0.35))
     tag.fill.solid()
     tag.fill.fore_color.rgb = RED
@@ -51,7 +54,6 @@ def new_slide():
 
 def add_text(slide, x, y, w, h, runs, size=18, color=WHITE, bold=False,
              align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP, line_spacing=1.0):
-    """runs: str, or list of (text, overrides-dict) paragraphs."""
     box = slide.shapes.add_textbox(x, y, w, h)
     tf = box.text_frame
     tf.word_wrap = True
@@ -147,10 +149,38 @@ add_text(s, Inches(0.9), Inches(4.15), Inches(11.5), Inches(0.6),
          "Right First Time Performance  |  FY 2026-27  (Apr – Jun 2026)",
          size=22, color=GOLD)
 add_text(s, Inches(0.9), Inches(6.4), Inches(11.5), Inches(0.5),
-         "R&D / Quality  •  July 2026", size=15,
-         color=RGBColor(0xC9, 0xD6, 0xD2))
+         "R&D / Quality  •  July 2026", size=15, color=MUTED)
 
 # ================================================================ slide 2
+s = new_slide()
+add_title(s, "RFT Program — Scope & Approach",
+          "What Right First Time measures and how it is governed")
+add_panel(s, Inches(0.55), Inches(1.9), Inches(6.05), Inches(4.9))
+add_text(s, Inches(0.75), Inches(2.1), Inches(5.65), Inches(0.5),
+         "Scope", size=17, bold=True, color=GOLD)
+add_text(s, Inches(0.75), Inches(2.7), Inches(5.65), Inches(3.9),
+         [("• RFT tracks how formulations perform right-first-time in factory "
+           "production batches.", {"space_after": 10}),
+          ("• Coverage: top 200 fast-moving I-codes, selected from the "
+           "production portfolio.", {"space_after": 10}),
+          ("• Every released version of these I-codes is scored monthly; "
+           "versions failing at 0% RFT go through RCA-CAPA.", {"space_after": 10}),
+          ("• Q1 base: 246 → 260 I-code versions under RFT (incl. 60 PreLux).", {})],
+         size=14)
+add_panel(s, Inches(6.75), Inches(1.9), Inches(6.05), Inches(4.9))
+add_text(s, Inches(6.95), Inches(2.1), Inches(5.65), Inches(0.5),
+         "Governance in Q1", size=17, bold=True, color=GOLD)
+add_text(s, Inches(6.95), Inches(2.7), Inches(5.65), Inches(3.9),
+         [("• Three review meetings held with the central team during the "
+           "quarter.", {"space_after": 10}),
+          ("• MCT (Minimum Control Tests) and OCT (Other Control Tests) "
+           "finalised for Value Super Emulsion — a fast-moving interior "
+           "product — as the pilot.", {"space_after": 10}),
+          ("• Monthly RFT scoring, failure analysis and RCA-CAPA closure "
+           "reviewed with the central team.", {})],
+         size=14)
+
+# ================================================================ slide 3
 s = new_slide()
 add_title(s, "Q1 at a Glance", "Key RFT indicators — April to June 2026")
 tiles = [
@@ -172,14 +202,14 @@ for i, (big, label, foot) in enumerate(tiles):
     add_text(s, x + Inches(0.15), y0 + Inches(1.6), tw - Inches(0.3), Inches(1.0),
              label, size=15, bold=True, align=PP_ALIGN.CENTER)
     add_text(s, x + Inches(0.15), y0 + Inches(2.6), tw - Inches(0.3), Inches(0.6),
-             foot, size=12, color=RGBColor(0xC9, 0xD6, 0xD2), align=PP_ALIGN.CENTER)
+             foot, size=12, color=MUTED, align=PP_ALIGN.CENTER)
 add_text(s, Inches(0.55), Inches(5.75), Inches(12.3), Inches(1.2),
          [("Portfolio under RFT continues to grow while RCA-CAPA closure stays at 100%. "
-           "The count of 0% RFT versions crept up with the base — failure-mode focus for Q2 is "
-           "viscosity-related defects (low viscosity, viscosity pickup, gelling).", {})],
-         size=14, color=RGBColor(0xC9, 0xD6, 0xD2))
+           "MCT / OCT framework finalised with the central team; stability study on five "
+           "products completed with results in this pack.", {})],
+         size=14, color=MUTED)
 
-# ================================================================ slide 3
+# ================================================================ slide 4
 s = new_slide()
 add_title(s, "RFT Portfolio & Version Movement", "Month-wise YTD position")
 data = [
@@ -196,9 +226,9 @@ add_table(s, data, Inches(0.8), Inches(1.95), Inches(11.7), Inches(3.9),
 add_text(s, Inches(0.8), Inches(6.15), Inches(11.7), Inches(0.9),
          "June saw the largest movement: 11 new versions released and the RFT base "
          "expanded by 12 codes. PreLux failures held steady at 4 of 60 (6.7%).",
-         size=14, color=RGBColor(0xC9, 0xD6, 0xD2))
+         size=14, color=MUTED)
 
-# ================================================================ slide 4
+# ================================================================ slide 5
 s = new_slide()
 add_title(s, "Reasons for New Versions Released",
           "15 new versions in Q1 — drivers by month")
@@ -227,7 +257,7 @@ jun_reasons = [
 add_text(s, Inches(4.8), Inches(2.75), Inches(7.8), Inches(4.0),
          [(t, {"space_after": 8}) for t in jun_reasons], size=14)
 
-# ================================================================ slide 5
+# ================================================================ slide 6
 s = new_slide()
 add_title(s, "0% RFT Failure Reasons", "Defect-wise split of 0% RFT versions, by month")
 data = [
@@ -245,7 +275,6 @@ data = [
 ]
 tbl = add_table(s, data, Inches(0.8), Inches(1.9), Inches(8.2), Inches(4.9),
                 col_widths=[3.6, 1.0, 1.0, 1.0], size=13)
-# emphasize total row
 for c in range(4):
     cell = tbl.cell(10, c)
     cell.fill.solid(); cell.fill.fore_color.rgb = RGBColor(0x8F, 0x2B, 0x1C)
@@ -265,7 +294,7 @@ add_text(s, Inches(9.5), Inches(2.7), Inches(3.05), Inches(3.9),
            "one case each.", {})],
          size=13)
 
-# ================================================================ slide 6
+# ================================================================ slide 7
 s = new_slide()
 add_title(s, "RCA-CAPA Status", "Root cause analysis & corrective action closure")
 data = [
@@ -286,7 +315,7 @@ add_text(s, Inches(0.8), Inches(5.65), Inches(11.7), Inches(1.4),
            "stability improvements and new first versions (detail on next slide)", {})],
          size=14)
 
-# ================================================================ slide 7
+# ================================================================ slide 8
 s = new_slide()
 add_title(s, "June-26 Actions in Detail", "RCA-CAPA implementations & version changes")
 left = [
@@ -311,13 +340,34 @@ add_panel(s, Inches(6.75), Inches(1.85), Inches(6.05), Inches(5.2))
 add_text(s, Inches(6.95), Inches(2.05), Inches(5.65), Inches(4.8),
          [(t, {"space_after": 10}) for t in right], size=13)
 
-# ================================================================ slide 8
+# ================================================================ slide 9
 s = new_slide()
-add_title(s, "Evaluation Framework Behind RFT Scoring",
-          "Key MCT / OCT test parameters (per revised spec, Jul-26)")
+add_title(s, "MCT & OCT — Control Test Framework",
+          "Finalised with the central team over three review meetings")
+data = [
+    ["", "MCT — Minimum Control Tests", "OCT — Other Control Tests"],
+    ["When performed", "Every production batch", "Formulation change or benchmarking"],
+    ["Checked by", "Quality Control team (production batches);\nTechnology team",
+     "Technology team"],
+    ["System", "To be implemented in SAP once finalised", "Checked offline by Technology"],
+    ["Pilot product", "Value Super Emulsion (fast-moving interior)",
+     "Value Super Emulsion (fast-moving interior)"],
+]
+add_table(s, data, Inches(0.7), Inches(1.95), Inches(11.9), Inches(3.6),
+          col_widths=[2.4, 4.2, 4.2], size=13)
+add_text(s, Inches(0.7), Inches(5.9), Inches(11.9), Inches(1.2),
+         [("Once the pilot is finalised, the MCT set will be implemented in SAP and "
+           "rolled out across products. OCT remains an event-driven check owned by the "
+           "Technology team.", {})],
+         size=14, color=MUTED)
+
+# ================================================================ slide 10
+s = new_slide()
+add_title(s, "MCT / OCT Test Parameters",
+          "Key parameters per revised specification (Jul-26)")
 add_panel(s, Inches(0.55), Inches(1.9), Inches(6.05), Inches(4.9))
 add_text(s, Inches(0.75), Inches(2.1), Inches(5.65), Inches(0.5),
-         "Wet-state & optical (MCT)", size=16, bold=True, color=GOLD)
+         "MCT — wet-state & optical", size=16, bold=True, color=GOLD)
 add_text(s, Inches(0.75), Inches(2.65), Inches(5.65), Inches(4.0),
          [("• Fineness of grind (ASTM D1210 / ISO 1524)", {"space_after": 6}),
           ("• pH value, viscosity at 30 °C (ASTM D562), specific gravity (D1475)", {"space_after": 6}),
@@ -328,7 +378,7 @@ add_text(s, Inches(0.75), Inches(2.65), Inches(5.65), Inches(4.0),
          size=13)
 add_panel(s, Inches(6.75), Inches(1.9), Inches(6.05), Inches(4.9))
 add_text(s, Inches(6.95), Inches(2.1), Inches(5.65), Inches(0.5),
-         "Stability & durability (OCT)", size=16, bold=True, color=GOLD)
+         "OCT — stability & durability", size=16, bold=True, color=GOLD)
 add_text(s, Inches(6.95), Inches(2.65), Inches(5.65), Inches(4.0),
          [("• Storage stability at 60 °C — initial vs 30 days (ASTM D3451 / D2243)", {"space_after": 6}),
           ("• Freeze–thaw stability, 5 cycles −5 °C to 40 °C (ASTM D2574)", {"space_after": 6}),
@@ -338,21 +388,72 @@ add_text(s, Inches(6.95), Inches(2.65), Inches(5.65), Inches(4.0),
           ("• Shelf-life simulation, water / alkali / chalk resistance", {})],
          size=13)
 
-# ================================================================ slide 9
+# ================================================================ slide 11
 s = new_slide()
-add_title(s, "Key Takeaways & Q2 Focus")
-add_text(s, Inches(0.8), Inches(2.0), Inches(11.7), Inches(4.8),
-         [("1.  RFT base grew from 246 to 260 I-code versions; RCA-CAPA discipline held at "
-           "100% completion and implementation throughout the quarter.", {"space_after": 14}),
-          ("2.  0% RFT versions rose 13 → 18. Growth tracks the expanding base, but the "
-           "viscosity family (low viscosity, viscosity pickup, gelling) remains the biggest "
-           "recurring bucket — a targeted rheology / thickener review is the top Q2 priority.", {"space_after": 14}),
-          ("3.  Stop-gap RM substitutions from June (calcium carbonate, defoamer, Wondergloss "
-           "& TiO₂ alternates) need permanent BOM resolution to avoid repeat versioning.", {"space_after": 14}),
-          ("4.  PreLux portfolio is stable (4 of 60 at 0% RFT); continue monthly monitoring.", {"space_after": 14}),
-          ("5.  June's 11-version spike was driven by DCR-led standardization — expected to "
-           "normalise in Q2 as base standardization completes.", {})],
+add_title(s, "Stability Study — Coverage & Framework",
+          "Five products covering solvent-based & water-based, interior & exterior")
+data = [
+    ["Test stage", "Purpose"],
+    ["Initial", "Baseline product characterization"],
+    ["15 days oven", "Short-term accelerated aging"],
+    ["30 days oven", "Extended thermal aging"],
+    ["Freeze–thaw (6-cycle)", "Cold cycle durability assessment"],
+]
+add_table(s, data, Inches(0.8), Inches(2.0), Inches(7.2), Inches(3.4),
+          col_widths=[2.2, 4.0], size=15)
+add_panel(s, Inches(8.4), Inches(2.0), Inches(4.35), Inches(3.4))
+add_text(s, Inches(8.6), Inches(2.2), Inches(3.95), Inches(0.5),
+         "Products covered", size=16, bold=True, color=GOLD)
+add_text(s, Inches(8.6), Inches(2.75), Inches(3.95), Inches(2.5),
+         [("• S/C Dampproof White", {"space_after": 5}),
+          ("• Supreme Stucco White SPL", {"space_after": 5}),
+          ("• PVA Primer Sealer White", {"space_after": 5}),
+          ("• Royal Crystall Matt Brilliant White", {"space_after": 5}),
+          ("• Value Super Emul White", {})],
+         size=13)
+add_text(s, Inches(0.8), Inches(5.8), Inches(11.9), Inches(1.2),
+         "One-month accelerated stability program completed in Q1 — oven aging plus "
+         "freeze–thaw cycling — across the solvent-based / water-based and interior / "
+         "exterior mix.", size=14, color=MUTED)
+
+# ================================================================ slide 12
+s = new_slide()
+add_title(s, "Stability Study — Viscosity Results",
+          "Viscosity behavior across products (initial vs aged)")
+data = [
+    ["Product", "Initial", "15 days oven", "30 days oven", "Freeze–thaw"],
+    ["S/C Dampproof White", "139 KU", "137 KU", "135 KU", "141+ KU"],
+    ["Supreme Stucco White SPL", "275 DOP", "281 DOP", "287 DOP", "295 DOP"],
+    ["PVA Primer Sealer White", "110 KU", "114 KU", "121 KU", "118 KU"],
+    ["Royal Crystall Matt Brilliant White", "117 KU", "127 KU", "133 KU", "119 KU"],
+    ["Value Super Emul White", "300 DOP", "297 DOP", "295 DOP", "297 DOP"],
+]
+add_table(s, data, Inches(0.8), Inches(2.0), Inches(11.7), Inches(3.6),
+          col_widths=[3.6, 1.3, 1.3, 1.3, 1.3], size=14)
+add_text(s, Inches(0.8), Inches(6.0), Inches(11.7), Inches(1.1),
+         "Viscosity influences application smoothness, sag resistance, leveling and "
+         "overall handling behavior. All five products stayed within workable ranges "
+         "through oven aging and freeze–thaw cycling.",
+         size=14, color=MUTED)
+
+# ================================================================ slide 13
+s = new_slide()
+add_title(s, "Way Forward")
+add_text(s, Inches(0.8), Inches(1.9), Inches(11.7), Inches(5.0),
+         [("1.  Complete comprehensive test analysis of all 200 fast-moving I-code "
+           "products as per the HO guideline — this is the key drive for the coming "
+           "quarters.", {"space_after": 14}),
+          ("2.  Finalise the MCT / OCT pilot on Value Super Emulsion, then implement "
+           "the full MCT set in SAP and extend to the remaining products.", {"space_after": 14}),
+          ("3.  Embed the operating model: QC team runs MCT on all production batches; "
+           "Technology team owns OCT at every formulation change or benchmarking.", {"space_after": 14}),
+          ("4.  Target the viscosity defect family (low viscosity, pickup, gelling) — "
+           "the largest recurring 0% RFT bucket — through rheology / thickener review.", {"space_after": 14}),
+          ("5.  Convert June's stop-gap RM substitutions (calcium carbonate, defoamer, "
+           "Wondergloss & TiO₂ alternates) into permanent BOM resolutions.", {"space_after": 14}),
+          ("6.  Extend the stability program learnings from the five-product study to "
+           "the wider portfolio.", {})],
          size=16)
 
 prs.save("/home/user/kitchen-master/Q1_RFT_Review_FY2026-27.pptx")
-print("saved")
+print("saved", len(prs.slides.__iter__.__self__._sldIdLst), "slides")
