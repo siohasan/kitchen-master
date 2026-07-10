@@ -404,13 +404,13 @@ add_table(s, data, Inches(0.8), Inches(2.0), Inches(7.2), Inches(3.4),
 add_panel(s, Inches(8.4), Inches(2.0), Inches(4.35), Inches(3.4))
 add_text(s, Inches(8.6), Inches(2.2), Inches(3.95), Inches(0.5),
          "Products covered", size=16, bold=True, color=GOLD)
-add_text(s, Inches(8.6), Inches(2.75), Inches(3.95), Inches(2.5),
-         [("• S/C Dampproof White", {"space_after": 5}),
-          ("• Supreme Stucco White SPL", {"space_after": 5}),
-          ("• PVA Primer Sealer White", {"space_after": 5}),
-          ("• Royal Crystall Matt Brilliant White", {"space_after": 5}),
-          ("• Value Super Emul White", {})],
-         size=13)
+add_text(s, Inches(8.6), Inches(2.75), Inches(3.95), Inches(2.6),
+         [("• S/C Dampproof White (A1-681129/0426)", {"space_after": 5}),
+          ("• Supreme Stucco White SPL (A1-681262/0426)", {"space_after": 5}),
+          ("• Value PVA Primer Sealer White (A1-681017/0426)", {"space_after": 5}),
+          ("• Royal Crystall Matt Brilliant White (A1-677391/0226)", {"space_after": 5}),
+          ("• Value Super Emul White (A1-680796/0426)", {})],
+         size=12)
 add_text(s, Inches(0.8), Inches(5.8), Inches(11.9), Inches(1.2),
          "One-month accelerated stability program completed in Q1 — oven aging plus "
          "freeze–thaw cycling — across the solvent-based / water-based and interior / "
@@ -424,7 +424,7 @@ data = [
     ["Product", "Initial", "15 days oven", "30 days oven", "Freeze–thaw"],
     ["S/C Dampproof White", "139 KU", "137 KU", "135 KU", "141+ KU"],
     ["Supreme Stucco White SPL", "275 DOP", "281 DOP", "287 DOP", "295 DOP"],
-    ["PVA Primer Sealer White", "110 KU", "114 KU", "121 KU", "118 KU"],
+    ["Value PVA Primer Sealer White", "110 KU", "114 KU", "121 KU", "118 KU"],
     ["Royal Crystall Matt Brilliant White", "117 KU", "127 KU", "133 KU", "119 KU"],
     ["Value Super Emul White", "300 DOP", "297 DOP", "295 DOP", "297 DOP"],
 ]
@@ -434,6 +434,47 @@ add_text(s, Inches(0.8), Inches(6.0), Inches(11.7), Inches(1.1),
          "Viscosity influences application smoothness, sag resistance, leveling and "
          "overall handling behavior. All five products stayed within workable ranges "
          "through oven aging and freeze–thaw cycling.",
+         size=14, color=MUTED)
+
+# ================================================================ slide 12b
+s = new_slide()
+add_title(s, "Stability Study — WPL (Density) Results",
+          "Weight per litre across aging conditions")
+data = [
+    ["Product", "Initial", "15 days oven", "30 days oven", "Freeze–thaw"],
+    ["S/C Dampproof White", "1.20", "1.21", "1.20", "1.22"],
+    ["Supreme Stucco White SPL", "1.75", "1.75", "1.75", "1.74"],
+    ["Value PVA Primer Sealer White", "1.445", "1.44", "1.45", "1.44"],
+    ["Royal Crystall Matt Brilliant White", "1.599", "1.61", "1.61", "1.60"],
+    ["Value Super Emul White", "1.64", "1.64", "1.64", "1.64"],
+]
+add_table(s, data, Inches(0.8), Inches(2.0), Inches(11.7), Inches(3.6),
+          col_widths=[3.6, 1.3, 1.3, 1.3, 1.3], size=14)
+add_text(s, Inches(0.8), Inches(6.0), Inches(11.7), Inches(1.1),
+         "WPL held with minimal variation (≤ ±0.02) across oven aging and freeze–thaw "
+         "for all five products — no densification or loss indicating instability.",
+         size=14, color=MUTED)
+
+# ================================================================ slide 12c
+s = new_slide()
+add_title(s, "Stability Study — Observations & Conclusion",
+          "Physical stability indicators and interpretation of findings")
+data = [
+    ["Stability aspect", "Observation", "Outcome"],
+    ["Viscosity", "Within workable range at all stages",
+     "Stable across all conditions"],
+    ["WPL", "≤ ±0.02 movement vs initial", "Minimal variation"],
+    ["Odour", "No abnormal odour in all samples", "No change"],
+    ["Settling", "No settling observed in any sample", "None observed"],
+    ["Separation", "Mostly none; minor (5%) observed in select aged samples",
+     "Minor, only in rare cases"],
+]
+add_table(s, data, Inches(0.8), Inches(2.0), Inches(11.7), Inches(3.9),
+          col_widths=[1.8, 4.2, 2.6], size=14)
+add_text(s, Inches(0.8), Inches(6.3), Inches(11.7), Inches(0.9),
+         "Freeze–thaw stability data reveals strong performance across all five tested "
+         "coating products — each formulation maintained its essential characteristics "
+         "through accelerated aging.",
          size=14, color=MUTED)
 
 # ================================================================ slide 13
